@@ -7,6 +7,7 @@
 - [Latenos](https://github.com/Latenos)
 - [Okaetsu](https://github.com/Okaetsu)
 - [Tctcl](https://github.com/Tctcl)
+- [Maeve-B-Dev](https://github.com/Maeve-B-dev)
 
 This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
 
