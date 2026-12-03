@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkpalworld_docs)?globalThis.webpackChunkpalworld_docs:globalThis.webpackChunkpalworld_docs=[]).push([[5315],{6066(a){a.exports=JSON.parse('{"metadata":{"permalink":"/de/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":1,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);

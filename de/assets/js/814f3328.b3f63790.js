@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkpalworld_docs)?globalThis.webpackChunkpalworld_docs:globalThis.webpackChunkpalworld_docs=[]).push([[7472],{5513(l){l.exports=JSON.parse('{"title":"Neueste Beitr\xe4ge","items":[{"title":"Blog","permalink":"/de/blog/Blog","unlisted":false,"date":"2024-01-27T08:26:58.000Z"}]}')}}]);

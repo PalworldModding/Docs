@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkpalworld_docs)?globalThis.webpackChunkpalworld_docs:globalThis.webpackChunkpalworld_docs=[]).push([[7472],{5513(l){l.exports=JSON.parse('{"title":"\u6700\u8fd1\u306e\u6295\u7a3f","items":[{"title":"Blog","permalink":"/ja/blog/Blog","unlisted":false,"date":"2024-01-27T08:26:58.000Z"}]}')}}]);

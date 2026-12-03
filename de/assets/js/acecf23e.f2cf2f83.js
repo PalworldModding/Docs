@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkpalworld_docs)?globalThis.webpackChunkpalworld_docs:globalThis.webpackChunkpalworld_docs=[]).push([[1903],{1912(l){l.exports=JSON.parse('{"blogBasePath":"/de/blog","blogTitle":"Blog","authorsListPath":"/de/blog/authors"}')}}]);
