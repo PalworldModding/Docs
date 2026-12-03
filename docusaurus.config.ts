@@ -67,26 +67,27 @@ const config: Config = {
             'https://github.com/PalworldModding/Docs',
           remarkPlugins: [tabBlocks],
         },
-        blog: {
-          showReadingTime: true,
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/PalworldModding/Docs',
-          remarkPlugins: [
-            [
-              tabBlocks,
-              // optional plugin configuration
-              {
-                labels: [
-                  ["json", "JSON"],
-                  ["jsx", "JSX"],
-                  ["tsx", "TSX"],
-                ],
-              },
-            ],
-          ],
-        },
+        //! Note: Not needed at all, we don't have a blog and don't plan to have one. If we ever do, we can re-enable this.
+        // blog: {
+        //   showReadingTime: true,
+        //   // Please change this to your repo.
+        //   // Remove this to remove the "edit this page" links.
+        //   editUrl:
+        //     'https://github.com/PalworldModding/Docs',
+        //   remarkPlugins: [
+        //     [
+        //       tabBlocks,
+        //       // optional plugin configuration
+        //       {
+        //         labels: [
+        //           ["json", "JSON"],
+        //           ["jsx", "JSX"],
+        //           ["tsx", "TSX"],
+        //         ],
+        //       },
+        //     ],
+        //   ],
+        // },
         pages: {
           remarkPlugins: [tabBlocks],
         },
