@@ -43,58 +43,39 @@ After downloading the repo, you should see the following file structure:
 
 ## Wwise integration
 
-:::warning
-Before continuing to open the Modding Kit in Unreal, we must integrate Wwise manually. This is because the Wwise version that the game uses, is not officially compatible with the engine version, so we have to manually copy it over.
-:::
+Let's continue from where we left off with Wwise Launcher in the Unreal Engine tab.
 
-1) Open the directory you downloaded offline installation files for Wwise in ( [Back at the end of Prerequisites](./prerequisites#next-steps) ), you should see the following structure:
+1) Click the `Open other` button next to `Download...`.
 
-![Offline installation files structure](./assets/WwiseOfflineIntegrationStructure.png)
+![Unreal integration](./assets/WWiseUnrealIntegration.png)
 
-2) Unpack the `Unreal.5.0.tar.xz` archive.
+2) Navigate to where you extracted the Palworld Modding Kit and select `Pal.uproject`.
 
-:::note
-You might need to do it twice, first time you unpack it, you might get a .tar file, unpack that one too.
-:::
+3) Palworld Modding Kit should now show up on the list. Click `Integrate Wwise in Project...`
 
-import { FaFile, FaFolder } from "react-icons/fa";
-
-3) Copy over the unpacked `Wwise` Folder ( <FaFolder/> ) into the `Plugins` folder of the Palworld Modding Kit.
-
-4) Almost done with Wwise integration, now we just need to copy over the needed dlls.
-
-5) Open the `Plugins\Wwise` Folder ( <FaFolder/> ) inside the Palworld Modding Kit, and create a `ThirdParty` folder there.
-
-6) Now go to the Folder ( <FaFolder/> ) where you installed the Wwise SDK
-
-:::warning
-This is not the folder where you installed the integration files, but the folder where you installed the SDK
-:::
-
-```text title="Default Wwise SDK Path"
-C:\Program Files (x86)\Audiokinetic\Wwise 2021.1.11.7933\SDK
-```
-
-Inside of this Folder ( <FaFolder/> ), select:
-
-* `Win32_vc170`
-* `x64_vc170`
-* `include`
-
-7) Copy over the Folders ( <FaFolder/> ) listed above to the `ThirdParty` folder you created earlier.
-
-8) After copying over those folders, make sure to duplicate the `vc170` folders as `vc160` also, so the structure will look as follows:
-
-![VC160 Copies](./assets/ThirdParty.png)
+![](./assets/WWiseModdingKitListing.png)
 
 :::info
-If you continue without the following change, you will have to click OK on a dialog box that says Wwise is not compatible with the current Unreal Engine version every time you load up the editor.
+On the integration page, select:
 
+Integration version: All > 2023.1 > 2023.1.3.8471
 
-To fix this, navigate to `Plugins\Wwise` and open `Wwise.uplugin` with any text editor or ide. 
+Unreal Engine version: 5.2
 
-Then change the entry `"EngineVersion" : "5.0.0",` to `"EngineVersion" : "5.1",`.
+Wwise SDK: This should be the location where you installed the SDK in Steps 3-6.
+
+WWise Project: Leave as (Optional), it'll handle itself.
 :::
+
+The integration selections should look like so:
+
+![Integration Selections](./assets/WWiseIntegrationSelections.png)
+
+4) Click `Integrate`. **Next two steps are important so read them carefully.**
+
+5) After integration has finished, navigate to `Plugins\Wwise` in the Palworld Modding Kit folder and open `Wwise.uplugin` with any text editor or IDE.
+
+6) Change the entry `"EngineVersion": "5.4.0",` to `"EngineVersion": "5.1.0",`.
 
 ### Finished
 
@@ -140,20 +121,37 @@ To change this, navigate to `%APPDATA%\Unreal Engine\UnrealBuildTool` and open `
     <WindowsPlatform>
         <Compiler>VisualStudio2022</Compiler>
         <CompilerVersion>14.38.33130</CompilerVersion>
-        <ToolchainVersion>14.38.33130</ToolchainVersion>
     </WindowsPlatform>
 </Configuration>
 ```
 
 ## Launching the Project
 
-Congratulations on making it through the configuration! You're now ready to launch the project by double-clicking the `Pal.uproject` file. You might think nothing is happening, but when you're launching the project for the first time, it has to compile first which takes a while depending on your computers specifications, so be patient.
+Congratulations on making it through the configuration! Before you launch the project by double-clicking the `Pal.uproject` file, make absolutely sure you set the Wwise version to `5.1.0` from `5.4.0` in `Wwise.uplugin` as stated at the end of [Wwise Integration](#wwise-integration) section or the project will not compile at all.
 
-If you did everything correctly, then you should see the Unreal Editor splash screen once it's done compiling, otherwise it'll show "Pal could not be compiled" if something went wrong during one of the steps.
+It'll ask you to select Unreal Engine Version. If you downloaded 5.1 from Epic Games Launcher, select 5.1. If you're using the custom engine, click the three dots `...`, navigate to where you extracted the custom engine and select the `Engine` folder. Click **OK**.
 
-:::note
-If it tells you that modules are out of date and need to be recompiled, press **YES**
-:::
+It'll tell you that modules are out of date and need to be recompiled. Press **YES**.
+
+![Missing Pal Modules](./assets/MissingPalModules.png)
+
+You might think nothing is happening, but when you're launching the project for the first time, it has to compile in the background which takes a while depending on your computer specifications, so be patient.
+
+If you did everything correctly, then you should see the Unreal Editor splash screen once it's done compiling, otherwise it'll show **"Pal could not be compiled"** if something went wrong during one of the steps. Check out the [Troubleshooting](#troubleshooting) section for help.
+
+## Configuring Wwise
+
+![](./assets/WwiseIntegrationMigration.png)
+
+Once the Editor is open, it'll ask you to specify a `GeneratedSoundBanks` folder. Click the three dots `...` and navigate to the `WwiseProject` folder located at the root of the Palworld Modding Kit folder and create a `GeneratedSoundBanks` folder in there.
+
+Location should now look something like the image below:
+
+![Generated Sound Banks Directory](./assets/GeneratedSoundBanksDirectory.png)
+
+Click **Continue** and you're all done! If you're using the Custom Engine then you might want to read up on its features and how you can use them on the [Pal Custom Engine](./pal-custom-engine.md) page.
+
+## Troubleshooting
 
 :::warning
 Windows REALLY hates long file paths. **If it continues to tell you that modules need to be recompiled, your file path may be too long.**
@@ -163,14 +161,7 @@ of your drive.
 :::
 
 :::warning
-Wwise will complain about not being compatible with the current Unreal Engine version every single time you start, click **YES**
-:::
-
-:::warning
 If the file doesn't open in unreal engine and instead asks you for associations, open Unreal Engine, and open the file from there instead
 :::
 
-:::note
-You may see a popup on launch about Wwise project path issues, ignore it and press the X in the corner to close the popup.
-![WwisePathIssue](./assets/ResetWwisePath.png)
-:::
+If neither of these helped, check out the dedicated [Troubleshooting](./troubleshooting.md) page.
